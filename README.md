@@ -1,6 +1,6 @@
 ## Quản lý thiết bị phòng máy / phòng lab
 
-Ứng dụng desktop C# WinForms phục vụ quản lý phòng máy, thiết bị và lịch sử dụng phòng lab. Đây là bài tập cá nhân môn Lập trình trực quan, thực hiện trong 3 buổi thực hành.
+Ứng dụng desktop C# WinForms phục vụ quản lý phòng máy, thiết bị và lịch sử dụng phòng lab.
 
 ## Thông tin sinh viên
 
@@ -31,6 +31,6 @@ Hiện đã dựng giao diện kéo thả cho cả bốn màn hình và có th�
 
 - C# và Windows Forms trên .NET 8.
 - Mở `QuanLiThietBiPhongMay.sln` bằng Visual Studio, hoặc chạy `dotnet run --project QuanLiThietBiPhongMay.csproj` trên Windows có .NET 8 Desktop Runtime.
-- Để chỉnh giao diện bằng Toolbox, mở file `.sln` (không mở thư mục ở Folder View), nhấp phải `Form1.cs` hoặc một trong các file `*Page.cs` trong Solution Explorer và chọn **View Designer**.
+
 
 
