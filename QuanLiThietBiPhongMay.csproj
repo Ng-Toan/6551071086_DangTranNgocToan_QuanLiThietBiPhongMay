@@ -8,4 +8,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Update="Form1.cs" SubType="Form" />
+    <Compile Update="OverviewPage.cs" SubType="UserControl" />
+    <Compile Update="OverviewPage.Designer.cs" DependentUpon="OverviewPage.cs" />
+    <Compile Update="RoomEquipmentPage.cs" SubType="UserControl" />
+    <Compile Update="RoomEquipmentPage.Designer.cs" DependentUpon="RoomEquipmentPage.cs" />
+  </ItemGroup>
+
 </Project>
