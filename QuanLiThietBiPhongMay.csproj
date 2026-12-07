@@ -14,6 +14,10 @@
     <Compile Update="OverviewPage.Designer.cs" DependentUpon="OverviewPage.cs" />
     <Compile Update="RoomEquipmentPage.cs" SubType="UserControl" />
     <Compile Update="RoomEquipmentPage.Designer.cs" DependentUpon="RoomEquipmentPage.cs" />
+    <Compile Update="RepairPage.cs" SubType="UserControl" />
+    <Compile Update="RepairPage.Designer.cs" DependentUpon="RepairPage.cs" />
+    <Compile Update="SchedulePage.cs" SubType="UserControl" />
+    <Compile Update="SchedulePage.Designer.cs" DependentUpon="SchedulePage.cs" />
   </ItemGroup>
 
 </Project>

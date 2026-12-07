@@ -125,7 +125,6 @@ partial class Form1
         // repairsButton
         // 
         repairsButton.BackColor = Color.White;
-        repairsButton.Enabled = false;
         repairsButton.FlatAppearance.BorderSize = 0;
         repairsButton.FlatStyle = FlatStyle.Flat;
         repairsButton.Location = new Point(12, 144);
@@ -137,11 +136,11 @@ partial class Form1
         repairsButton.TextAlign = ContentAlignment.MiddleLeft;
         repairsButton.UseMnemonic = false;
         repairsButton.UseVisualStyleBackColor = false;
+        repairsButton.Click += repairsButton_Click;
         // 
         // schedulesButton
         // 
         schedulesButton.BackColor = Color.White;
-        schedulesButton.Enabled = false;
         schedulesButton.FlatAppearance.BorderSize = 0;
         schedulesButton.FlatStyle = FlatStyle.Flat;
         schedulesButton.Location = new Point(12, 199);
@@ -153,6 +152,7 @@ partial class Form1
         schedulesButton.TextAlign = ContentAlignment.MiddleLeft;
         schedulesButton.UseMnemonic = false;
         schedulesButton.UseVisualStyleBackColor = false;
+        schedulesButton.Click += schedulesButton_Click;
         // 
         // sidebarLine
         // 
