@@ -16,7 +16,7 @@
 4. Lập và quản lý lịch sử dụng phòng theo ngày, ca.
 5. Tra cứu tình trạng thiết bị và xem thông tin tổng quan.
 
-Ứng dụng sẽ xử lý hai quy tắc nghiệp vụ chính: **máy đang sửa không được xếp dùng** và **một phòng không được đặt trùng ca trong cùng ngày**. Dữ liệu dự kiến lưu bằng file JSON để không mất khi đóng ứng dụng.
+Ứng dụng xử lý hai quy tắc nghiệp vụ chính: **máy đang sửa không được xếp dùng** và **một phòng không được đặt trùng ca trong cùng ngày**. Dữ liệu được thiết kế để lưu bằng SQLite, không mất khi đóng ứng dụng.
 
 ## Bốn màn hình giao diện
 
@@ -25,7 +25,16 @@
 - Báo hỏng & sửa chữa
 - Lịch sử dụng phòng
 
-Hiện đã dựng giao diện kéo thả cho cả bốn màn hình và có thể chuyển qua lại từ menu bên trái. Các nút thêm, sửa, xóa, lưu, báo hỏng và đặt lịch mới là giao diện mẫu; dữ liệu và nghiệp vụ sẽ được thực hiện sau.
+Hiện đã dựng giao diện kéo thả cho cả bốn màn hình và có thể chuyển qua lại từ menu bên trái. Các nút thêm, sửa, xóa, lưu, báo hỏng và đặt lịch mới là giao diện mẫu; bước kết nối giao diện với SQLite và xử lý các nút sẽ được thực hiện sau.
+
+## Cơ sở dữ liệu mẫu
+
+- File SQLite: [`database/lab_manager.db`](database/lab_manager.db).
+- Cấu trúc bảng và quy tắc: [`database/schema.sql`](database/schema.sql).
+- Dữ liệu mẫu: [`database/seed.sql`](database/seed.sql).
+- Sơ đồ quan hệ, cách tạo lại và câu truy vấn kiểm tra: [`database/README.md`](database/README.md).
+
+Dữ liệu mẫu gồm **3 phòng, 7 thiết bị, 3 phiếu sửa chữa, 7 lịch sử dụng phòng**. Có cả thiết bị sẵn sàng, báo hỏng, đang sửa; lịch đã đặt, đã hoàn thành và đã hủy để thử các trường hợp trên giao diện. File `.db` hiện đã có dữ liệu, nhưng **giao diện WinForms chưa đọc/ghi file này**.
 
 ## Công nghệ và cách mở project
 

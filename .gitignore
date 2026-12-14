@@ -13,6 +13,11 @@
 [Tt]est[Rr]esults/
 *.nupkg
 
+# SQLite temporary files (keep database/lab_manager.db in Git)
+*.db-journal
+*.db-shm
+*.db-wal
+
 # Editor and operating system files
 .vscode/
 .idea/
