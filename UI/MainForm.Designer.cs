@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace QuanLiThietBiPhongMay;
 
-partial class Form1
+partial class MainForm
 {
     private System.ComponentModel.IContainer? components = null;
     private Panel headerPanel = null!;
@@ -173,7 +173,7 @@ partial class Form1
         contentPanel.TabIndex = 2;
         contentPanel.Paint += contentPanel_Paint;
         // 
-        // Form1
+        // MainForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
@@ -185,7 +185,7 @@ partial class Form1
         Font = new Font("Segoe UI", 9F);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        Name = "Form1";
+        Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Lab Manager - Quản lý thiết bị phòng máy";
         headerPanel.ResumeLayout(false);

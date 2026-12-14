@@ -3,14 +3,14 @@ using System.ComponentModel;
 
 namespace QuanLiThietBiPhongMay;
 
-public partial class Form1 : Form
+public partial class MainForm : Form
 {
     private readonly OverviewPage _overviewPage = new();
     private readonly RoomEquipmentPage _equipmentPage = new();
     private readonly RepairPage _repairPage = new();
     private readonly SchedulePage _schedulePage = new();
 
-    public Form1()
+    public MainForm()
     {
         InitializeComponent();
         if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)

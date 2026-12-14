@@ -9,15 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Update="Form1.cs" SubType="Form" />
-    <Compile Update="OverviewPage.cs" SubType="UserControl" />
-    <Compile Update="OverviewPage.Designer.cs" DependentUpon="OverviewPage.cs" />
-    <Compile Update="RoomEquipmentPage.cs" SubType="UserControl" />
-    <Compile Update="RoomEquipmentPage.Designer.cs" DependentUpon="RoomEquipmentPage.cs" />
-    <Compile Update="RepairPage.cs" SubType="UserControl" />
-    <Compile Update="RepairPage.Designer.cs" DependentUpon="RepairPage.cs" />
-    <Compile Update="SchedulePage.cs" SubType="UserControl" />
-    <Compile Update="SchedulePage.Designer.cs" DependentUpon="SchedulePage.cs" />
+    <Compile Update="UI\MainForm.cs" SubType="Form" />
+    <Compile Update="UI\MainForm.Designer.cs" DependentUpon="MainForm.cs" />
+    <EmbeddedResource Update="UI\MainForm.resx" DependentUpon="MainForm.cs" />
+    <Compile Update="UI\Pages\OverviewPage.cs" SubType="UserControl" />
+    <Compile Update="UI\Pages\OverviewPage.Designer.cs" DependentUpon="OverviewPage.cs" />
+    <EmbeddedResource Update="UI\Pages\OverviewPage.resx" DependentUpon="OverviewPage.cs" />
+    <Compile Update="UI\Pages\RoomEquipmentPage.cs" SubType="UserControl" />
+    <Compile Update="UI\Pages\RoomEquipmentPage.Designer.cs" DependentUpon="RoomEquipmentPage.cs" />
+    <EmbeddedResource Update="UI\Pages\RoomEquipmentPage.resx" DependentUpon="RoomEquipmentPage.cs" />
+    <Compile Update="UI\Pages\RepairPage.cs" SubType="UserControl" />
+    <Compile Update="UI\Pages\RepairPage.Designer.cs" DependentUpon="RepairPage.cs" />
+    <EmbeddedResource Update="UI\Pages\RepairPage.resx" DependentUpon="RepairPage.cs" />
+    <Compile Update="UI\Pages\SchedulePage.cs" SubType="UserControl" />
+    <Compile Update="UI\Pages\SchedulePage.Designer.cs" DependentUpon="SchedulePage.cs" />
+    <EmbeddedResource Update="UI\Pages\SchedulePage.resx" DependentUpon="SchedulePage.cs" />
   </ItemGroup>
 
 </Project>
