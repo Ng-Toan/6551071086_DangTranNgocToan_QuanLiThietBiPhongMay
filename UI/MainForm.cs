@@ -1,5 +1,5 @@
 using System.Drawing;
-using System.ComponentModel;
+using QuanLiThietBiPhongMay.Services;
 
 namespace QuanLiThietBiPhongMay;
 
@@ -13,10 +13,16 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
-        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
-        {
-            ShowPage(_overviewPage, overviewButton);
-        }
+    }
+
+    public MainForm(LabService service) : this()
+    {
+        _overviewPage.Service = service;
+        _equipmentPage.Service = service;
+        _repairPage.Service = service;
+        _schedulePage.Service = service;
+        _overviewPage.ShowSchedulesRequested += (_, _) => ShowPage(_schedulePage, schedulesButton);
+        ShowPage(_overviewPage, overviewButton);
     }
 
     private void overviewButton_Click(object? sender, EventArgs e)
@@ -55,6 +61,8 @@ public partial class MainForm : Form
         contentPanel.Controls.Clear();
         page.Dock = DockStyle.Fill;
         contentPanel.Controls.Add(page);
+        if (page is ILabPage labPage)
+            UiAction.Run(this, labPage.RefreshData);
     }
 
     private void contentPanel_Paint(object? sender, PaintEventArgs e)

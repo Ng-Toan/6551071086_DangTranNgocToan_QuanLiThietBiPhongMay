@@ -9,7 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="database\lab_manager.db" CopyToOutputDirectory="PreserveNewest" />
     <Compile Update="UI\MainForm.cs" SubType="Form" />
+    <Compile Update="UI\Dialogs\RoomDialog.cs" SubType="Form" />
+    <Compile Update="UI\Dialogs\RoomDialog.Designer.cs" DependentUpon="RoomDialog.cs" />
     <Compile Update="UI\MainForm.Designer.cs" DependentUpon="MainForm.cs" />
     <EmbeddedResource Update="UI\MainForm.resx" DependentUpon="MainForm.cs" />
     <Compile Update="UI\Pages\OverviewPage.cs" SubType="UserControl" />
@@ -24,6 +27,10 @@
     <Compile Update="UI\Pages\SchedulePage.cs" SubType="UserControl" />
     <Compile Update="UI\Pages\SchedulePage.Designer.cs" DependentUpon="SchedulePage.cs" />
     <EmbeddedResource Update="UI\Pages\SchedulePage.resx" DependentUpon="SchedulePage.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.34" />
   </ItemGroup>
 
 </Project>

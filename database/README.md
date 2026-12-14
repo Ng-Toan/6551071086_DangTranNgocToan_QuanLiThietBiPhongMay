@@ -41,7 +41,7 @@ rooms (phòng)
 4. Khi thêm thiết bị vào lịch, thiết bị phải ở cùng phòng và có trạng thái `available`. Thiết bị đang sửa hoặc báo hỏng bị từ chối.
 5. Phiếu hoàn thành phải có ngày bắt đầu, ngày hoàn thành và kết quả sửa chữa.
 
-Ứng dụng sẽ cần kiểm tra `v_schedule_device_conflicts` khi tình trạng thiết bị thay đổi, rồi thông báo người dùng điều chỉnh các lịch tương lai liên quan. Mỗi kết nối SQLite của ứng dụng cần bật `PRAGMA foreign_keys = ON`.
+Backend kiểm tra `v_schedule_device_conflicts` để hiển thị lịch cần điều chỉnh trên màn hình Tổng quan khi tình trạng thiết bị thay đổi. Kết nối SQLite của ứng dụng bật kiểm tra khóa ngoại.
 
 ## Dữ liệu mẫu
 
@@ -63,4 +63,4 @@ Script không ghi đè file đã có để tránh mất dữ liệu. Nếu muố
 .\database\build.ps1 -OutputPath .\database\kiem_tra.db
 ```
 
-Script xác nhận dữ liệu mẫu, khóa ngoại, tính toàn vẹn, và thử các trường hợp đặt trùng ca, chọn máy đang sửa, chọn máy sai phòng. File `kiem_tra.db` chỉ là bản tạm để kiểm tra, không cần nộp. `build.ps1` dùng thư viện SQLite có sẵn trên Windows; khi nối với WinForms sau này có thể dùng thư viện SQLite của .NET.
+Script xác nhận dữ liệu mẫu, khóa ngoại, tính toàn vẹn, và thử các trường hợp đặt trùng ca, chọn máy đang sửa, chọn máy sai phòng. File `kiem_tra.db` chỉ là bản tạm để kiểm tra, không cần nộp. `build.ps1` dùng thư viện SQLite có sẵn trên Windows; ứng dụng WinForms dùng gói `Microsoft.Data.Sqlite`.
