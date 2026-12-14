@@ -171,20 +171,20 @@ partial class MainForm
         contentPanel.Name = "contentPanel";
         contentPanel.Size = new Size(1072, 664);
         contentPanel.TabIndex = 2;
-        contentPanel.Paint += contentPanel_Paint;
         // 
         // MainForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.White;
-        ClientSize = new Size(1280, 720);
+        ClientSize = new Size(1360, 780);
         Controls.Add(contentPanel);
         Controls.Add(sidebarPanel);
         Controls.Add(headerPanel);
         Font = new Font("Segoe UI", 9F);
-        FormBorderStyle = FormBorderStyle.FixedSingle;
-        MaximizeBox = false;
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MaximizeBox = true;
+        MinimumSize = new Size(1280, 760);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Lab Manager - Quản lý thiết bị phòng máy";

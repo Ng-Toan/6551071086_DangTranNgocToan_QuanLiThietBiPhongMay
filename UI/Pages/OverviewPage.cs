@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing;
 using QuanLiThietBiPhongMay.Services;
 
@@ -26,6 +27,27 @@ public partial class OverviewPage : UserControl, ILabPage
         attentionPanel.Controls.Add(_attentionBottom);
         allSchedulesButton.Enabled = true;
         allSchedulesButton.Click += (_, _) => ShowSchedulesRequested?.Invoke(this, EventArgs.Empty);
+        UiTheme.StylePage(this, pageTitleLabel, titleLine);
+        UiTheme.StyleCard(roomCard, UiTheme.Blue);
+        UiTheme.StyleCard(equipmentCard, UiTheme.Teal);
+        UiTheme.StyleCard(faultCard, UiTheme.Orange);
+        UiTheme.StyleCard(repairCard, UiTheme.Violet);
+        UiTheme.StyleCard(attentionPanel, UiTheme.Blue);
+        UiTheme.StyleGrid(todayGrid);
+        UiTheme.StyleButton(allSchedulesButton);
+        UiTheme.StyleSectionTitle(todayLabel);
+        UiTheme.StyleSectionTitle(attentionLabel);
+        UiTheme.StyleInputs(this);
+        _roomCount.ForeColor = UiTheme.Blue;
+        _deviceCount.ForeColor = UiTheme.Teal;
+        _faultCount.ForeColor = UiTheme.Orange;
+        _repairCount.ForeColor = UiTheme.Violet;
+        attentionDivider.BackColor = UiTheme.Border;
+        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        {
+            SizeChanged += (_, _) => ArrangeLayout();
+            ArrangeLayout();
+        }
     }
 
     public void RefreshData()
@@ -68,4 +90,35 @@ public partial class OverviewPage : UserControl, ILabPage
         Location = new Point(18, y), Size = new Size(960, 32),
         Font = new Font("Segoe UI", 10F), AutoEllipsis = true
     };
+
+    private void ArrangeLayout()
+    {
+        int width = ClientSize.Width, height = ClientSize.Height;
+        int margin = 28, gap = 16;
+        int contentWidth = width - margin * 2;
+        int cardWidth = (contentWidth - gap * 3) / 4;
+        pageTitleLabel.Bounds = new Rectangle(margin, 24, contentWidth, 38);
+        titleLine.Bounds = new Rectangle(margin, 76, contentWidth, 1);
+
+        var cards = new[] { roomCard, equipmentCard, faultCard, repairCard };
+        var titles = new[] { roomCardTitle, equipmentCardTitle, faultCardTitle, repairCardTitle };
+        var counts = new[] { _roomCount, _deviceCount, _faultCount, _repairCount };
+        for (int i = 0; i < cards.Length; i++)
+        {
+            int cardX = margin + i * (cardWidth + gap);
+            int currentWidth = i == cards.Length - 1 ? width - margin - cardX : cardWidth;
+            cards[i].Bounds = new Rectangle(cardX, 96, currentWidth, 116);
+            titles[i].Bounds = new Rectangle(18, 18, currentWidth - 36, 26);
+            counts[i].Bounds = new Rectangle(18, 48, currentWidth - 36, 50);
+        }
+
+        todayLabel.Bounds = new Rectangle(margin, 235, contentWidth - 170, 30);
+        allSchedulesButton.Bounds = new Rectangle(width - margin - 154, 232, 154, 36);
+        attentionPanel.Bounds = new Rectangle(margin, height - margin - 124, contentWidth, 124);
+        attentionLabel.Bounds = new Rectangle(margin, attentionPanel.Top - 40, contentWidth, 30);
+        todayGrid.Bounds = new Rectangle(margin, 278, contentWidth, attentionLabel.Top - 298);
+        attentionDivider.Bounds = new Rectangle(18, 60, contentWidth - 36, 1);
+        _attentionTop.Bounds = new Rectangle(18, 15, contentWidth - 36, 34);
+        _attentionBottom.Bounds = new Rectangle(18, 72, contentWidth - 36, 34);
+    }
 }

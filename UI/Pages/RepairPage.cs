@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing;
 using QuanLiThietBiPhongMay.Models;
 using QuanLiThietBiPhongMay.Services;
@@ -54,6 +55,23 @@ public partial class RepairPage : UserControl, ILabPage
         startRepairButton.Click += (_, _) => SaveOrStart();
         completeRepairButton.Click += (_, _) => CompleteRepair();
         DisplayTicket(null);
+        UiTheme.StylePage(this, pageTitleLabel, titleLine);
+        UiTheme.StyleCard(historyPanel, UiTheme.Blue);
+        UiTheme.StyleCard(detailsPanel, UiTheme.Orange);
+        UiTheme.StyleGrid(reportsGrid);
+        UiTheme.StyleButton(newReportButton, ButtonTone.Primary);
+        UiTheme.StyleButton(startRepairButton);
+        UiTheme.StyleButton(completeRepairButton, ButtonTone.Primary);
+        UiTheme.StyleSectionTitle(reportListTitleLabel);
+        UiTheme.StyleSectionTitle(historyTitleLabel);
+        UiTheme.StyleSectionTitle(detailsTitleLabel);
+        UiTheme.StyleInputs(this);
+        _historyBox.ForeColor = UiTheme.Ink;
+        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        {
+            SizeChanged += (_, _) => ArrangeLayout();
+            ArrangeLayout();
+        }
     }
 
     public void RefreshData()
@@ -145,9 +163,10 @@ public partial class RepairPage : UserControl, ILabPage
         startRepairButton.Text = "Bắt đầu sửa";
         startRepairButton.Enabled = ticket?.Status == "reported";
         completeRepairButton.Enabled = ticket?.Status == "repairing";
-        _historyBox.Text = ticket is null || Service is null ? "" : string.Join(Environment.NewLine,
-            Service.GetRepairEvents(ticket.Id).Select(e =>
-                $"{e.OccurredAt} · {e.Details}"));
+        var events = ticket is null || Service is null ? [] : Service.GetRepairEvents(ticket.Id);
+        _historyBox.ScrollBars = events.Count > 3 ? ScrollBars.Vertical : ScrollBars.None;
+        _historyBox.Text = string.Join(Environment.NewLine,
+            events.Select(e => $"{e.OccurredAt} · {e.Details}"));
     }
 
     private void BeginNewReport()
@@ -235,5 +254,63 @@ public partial class RepairPage : UserControl, ILabPage
         if (count > 0)
             MessageBox.Show(this, $"Thiết bị này có {count} lịch cần điều chỉnh. " +
                 "Mở màn hình Lịch sử dụng phòng để cập nhật.", "Lịch liên quan");
+    }
+
+    private void ArrangeLayout()
+    {
+        int width = ClientSize.Width, height = ClientSize.Height;
+        int margin = 28, gap = 18, detailsWidth = 400, top = 96;
+        int leftWidth = Math.Max(560, width - margin * 2 - gap - detailsWidth);
+        int panelHeight = Math.Max(540, height - top - margin);
+
+        pageTitleLabel.Bounds = new Rectangle(margin, 24, leftWidth, 38);
+        newReportButton.Bounds = new Rectangle(width - margin - 154, 26, 154, 36);
+        titleLine.Bounds = new Rectangle(margin, 76, width - margin * 2, 1);
+
+        int filterGap = 14;
+        int filterWidth = (leftWidth - filterGap * 2) / 3;
+        var labels = new[] { filterEquipmentLabel, filterStatusLabel, filterFromDateLabel };
+        var inputs = new Control[] { filterEquipmentComboBox, filterStatusComboBox, filterFromDateTextBox };
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int x = margin + i * (filterWidth + filterGap);
+            int currentWidth = i == 2 ? margin + leftWidth - x : filterWidth;
+            labels[i].Bounds = new Rectangle(x, 111, currentWidth, 20);
+            inputs[i].Bounds = new Rectangle(x, 135, currentWidth, 32);
+        }
+
+        reportListTitleLabel.Bounds = new Rectangle(margin, 182, leftWidth, 30);
+        historyPanel.Bounds = new Rectangle(margin, height - margin - 126, leftWidth, 126);
+        historyTitleLabel.Bounds = new Rectangle(margin, historyPanel.Top - 40, leftWidth, 30);
+        reportsGrid.Bounds = new Rectangle(margin, 220, leftWidth, historyTitleLabel.Top - 238);
+        _historyBox.Bounds = new Rectangle(16, 12, leftWidth - 32, 102);
+
+        detailsPanel.Bounds = new Rectangle(margin + leftWidth + gap, top, detailsWidth, panelHeight);
+        int innerWidth = detailsWidth - 32;
+        int pairWidth = (innerWidth - 16) / 2;
+        int rightX = 16 + pairWidth + 16;
+        detailsTitleLabel.Bounds = new Rectangle(16, 16, innerWidth, 30);
+        foreach (var control in new Control[] { deviceLabel, deviceComboBox, reportedDateLabel,
+            reportedDateTextBox, repairStartLabel, repairStartTextBox })
+            control.Width = pairWidth;
+        foreach (var control in new Control[] { roomLabel, roomComboBox, statusLabel,
+            statusComboBox, repairEndLabel, repairEndTextBox })
+        {
+            control.Left = rightX;
+            control.Width = pairWidth;
+        }
+        int spread = Math.Max(0, panelHeight - 540) / 5;
+        faultDescriptionLabel.Bounds = new Rectangle(16, 116 + spread, innerWidth, 20);
+        faultDescriptionTextBox.Bounds = new Rectangle(16, 139 + spread, innerWidth, 52);
+        reportedDateLabel.Top = statusLabel.Top = 203 + spread * 2;
+        reportedDateTextBox.Top = statusComboBox.Top = 226 + spread * 2;
+        repairStartLabel.Top = repairEndLabel.Top = 265 + spread * 3;
+        repairStartTextBox.Top = repairEndTextBox.Top = 288 + spread * 3;
+        repairResultLabel.Bounds = new Rectangle(16, 327 + spread * 4, innerWidth, 20);
+        int resultTop = 350 + spread * 4;
+        repairResultTextBox.Bounds = new Rectangle(16, resultTop, innerWidth,
+            Math.Min(135, panelHeight - resultTop - 90));
+        startRepairButton.Bounds = new Rectangle(16, panelHeight - 54, pairWidth, 36);
+        completeRepairButton.Bounds = new Rectangle(rightX, panelHeight - 54, pairWidth, 36);
     }
 }

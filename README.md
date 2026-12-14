@@ -25,7 +25,7 @@
 - Báo hỏng & sửa chữa
 - Lịch sử dụng phòng
 
-Các màn hình đọc dữ liệu SQLite khi được mở từ menu bên trái. Có thể thêm/sửa/xóa phòng và thiết bị; lập phiếu báo hỏng, bắt đầu và hoàn thành sửa chữa; tạo/sửa/hủy lịch phòng. Tổng quan tự cập nhật số liệu và lịch hôm nay khi mở lại màn hình. Phòng hoặc thiết bị đã có dữ liệu liên quan sẽ không xóa được để giữ lịch sử.
+Các màn hình đọc dữ liệu SQLite khi được mở từ menu bên trái. Có thể thêm/sửa/xóa phòng và thiết bị; lập phiếu báo hỏng, bắt đầu và hoàn thành sửa chữa; tạo/sửa/hủy lịch phòng. Tổng quan tự cập nhật số liệu và lịch hôm nay khi mở lại màn hình. Phòng hoặc thiết bị đã có dữ liệu liên quan sẽ không xóa được để giữ lịch sử. Giao diện co giãn khi thay đổi kích thước cửa sổ và giữ các file WinForms Designer để chỉnh bố cục thủ công.
 
 ## Cấu trúc project
 

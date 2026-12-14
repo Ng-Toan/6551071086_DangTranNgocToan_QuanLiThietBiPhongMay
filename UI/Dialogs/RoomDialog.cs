@@ -11,6 +11,10 @@ public partial class RoomDialog : Form
     {
         InitializeComponent();
         Text = "Thêm phòng";
+        BackColor = UiTheme.Background;
+        UiTheme.StyleInputs(this);
+        UiTheme.StyleButton(saveButton, ButtonTone.Primary);
+        UiTheme.StyleButton(cancelButton);
         saveButton.Click += SaveButton_Click;
         cancelButton.Click += (_, _) => DialogResult = DialogResult.Cancel;
     }

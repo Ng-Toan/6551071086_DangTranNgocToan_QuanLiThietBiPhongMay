@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Drawing;
 using QuanLiThietBiPhongMay.Models;
 using QuanLiThietBiPhongMay.Services;
 
@@ -50,6 +52,34 @@ public partial class RoomEquipmentPage : UserControl, ILabPage
         saveEquipmentButton.Click += (_, _) => SaveDevice();
         cancelEquipmentButton.Click += (_, _) => EndDeviceEdit();
         SetDetailEditing(false);
+        UiTheme.StylePage(this, pageTitleLabel, titleLine);
+        UiTheme.StyleCard(roomsPanel, UiTheme.Blue);
+        UiTheme.StyleCard(equipmentPanel, UiTheme.Teal);
+        UiTheme.StyleCard(detailsPanel, UiTheme.Violet);
+        UiTheme.StyleSectionTitle(roomsTitleLabel);
+        UiTheme.StyleSectionTitle(equipmentTitleLabel);
+        UiTheme.StyleSectionTitle(detailsTitleLabel);
+        UiTheme.StyleGrid(roomsGrid);
+        UiTheme.StyleGrid(equipmentGrid);
+        UiTheme.StyleButton(addRoomButton, ButtonTone.Primary);
+        UiTheme.StyleButton(addEquipmentButton, ButtonTone.Primary);
+        UiTheme.StyleButton(editRoomButton);
+        UiTheme.StyleButton(editEquipmentButton);
+        UiTheme.StyleButton(deleteRoomButton, ButtonTone.Danger);
+        UiTheme.StyleButton(deleteEquipmentButton, ButtonTone.Danger);
+        UiTheme.StyleButton(saveEquipmentButton, ButtonTone.Primary);
+        UiTheme.StyleButton(cancelEquipmentButton);
+        UiTheme.StyleInputs(this);
+        roomsGridColumn1.FillWeight = 76;
+        roomsGridColumn2.FillWeight = 138;
+        roomsGridColumn3.FillWeight = 106;
+        equipmentNoteTextBox.Multiline = true;
+        equipmentNoteTextBox.ScrollBars = ScrollBars.None;
+        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        {
+            SizeChanged += (_, _) => ArrangeLayout();
+            ArrangeLayout();
+        }
     }
 
     public void RefreshData()
@@ -266,6 +296,7 @@ public partial class RoomEquipmentPage : UserControl, ILabPage
         equipmentNoteTextBox.ReadOnly = !editing;
         equipmentRoomComboBox.Enabled = editing;
         equipmentStatusComboBox.Enabled = editing;
+        equipmentNoteTextBox.ScrollBars = editing ? ScrollBars.Vertical : ScrollBars.None;
         saveEquipmentButton.Enabled = editing;
         cancelEquipmentButton.Enabled = editing;
     }
@@ -278,5 +309,63 @@ public partial class RoomEquipmentPage : UserControl, ILabPage
         if (count > 0)
             MessageBox.Show(this, $"Thiết bị này có {count} lịch cần điều chỉnh. " +
                 "Mở màn hình Lịch sử dụng phòng để cập nhật.", "Lịch liên quan");
+    }
+
+    private void ArrangeLayout()
+    {
+        int width = ClientSize.Width;
+        int height = ClientSize.Height;
+        int margin = 28, gap = 16, top = 96;
+        int roomWidth = 320, detailsWidth = 246;
+        int equipmentWidth = Math.Max(380, width - margin * 2 - gap * 2 - roomWidth - detailsWidth);
+        int panelHeight = Math.Max(540, height - top - margin);
+
+        pageTitleLabel.Bounds = new Rectangle(margin, 24, width - margin * 2, 38);
+        titleLine.Bounds = new Rectangle(margin, 76, width - margin * 2, 1);
+        roomsPanel.Bounds = new Rectangle(margin, top, roomWidth, panelHeight);
+        equipmentPanel.Bounds = new Rectangle(margin + roomWidth + gap, top, equipmentWidth, panelHeight);
+        detailsPanel.Bounds = new Rectangle(equipmentPanel.Right + gap, top, detailsWidth, panelHeight);
+
+        roomsTitleLabel.Bounds = new Rectangle(16, 16, 172, 30);
+        addRoomButton.Bounds = new Rectangle(roomWidth - 126, 14, 110, 34);
+        findRoomLabel.Bounds = new Rectangle(16, 59, roomWidth - 32, 20);
+        findRoomTextBox.Bounds = new Rectangle(16, 83, roomWidth - 32, 32);
+        roomsGrid.Bounds = new Rectangle(16, 128, roomWidth - 32, panelHeight - 128 - 76);
+        editRoomButton.Bounds = new Rectangle(16, panelHeight - 54, 102, 36);
+        deleteRoomButton.Bounds = new Rectangle(130, panelHeight - 54, 102, 36);
+
+        int equipmentInnerWidth = equipmentWidth - 32;
+        int filterWidth = 150;
+        int searchWidth = equipmentInnerWidth - filterWidth - 12;
+        equipmentTitleLabel.Bounds = new Rectangle(16, 16, equipmentWidth - 160, 30);
+        addEquipmentButton.Bounds = new Rectangle(equipmentWidth - 142, 14, 126, 34);
+        findEquipmentLabel.Bounds = new Rectangle(16, 59, searchWidth, 20);
+        findEquipmentTextBox.Bounds = new Rectangle(16, 83, searchWidth, 32);
+        filterStatusLabel.Bounds = new Rectangle(28 + searchWidth, 59, filterWidth, 20);
+        filterStatusComboBox.Bounds = new Rectangle(28 + searchWidth, 83, filterWidth, 32);
+        equipmentGrid.Bounds = new Rectangle(16, 128, equipmentInnerWidth, panelHeight - 128 - 76);
+        editEquipmentButton.Bounds = new Rectangle(16, panelHeight - 54, 102, 36);
+        deleteEquipmentButton.Bounds = new Rectangle(130, panelHeight - 54, 102, 36);
+
+        int fieldWidth = detailsWidth - 32;
+        detailsTitleLabel.Bounds = new Rectangle(16, 16, fieldWidth, 30);
+        int rowGap = 62 + Math.Max(0, panelHeight - 540) / 7;
+        var detailLabels = new[] { equipmentIdLabel, equipmentNameLabel, equipmentTypeLabel,
+            equipmentRoomLabel, equipmentStatusLabel, equipmentNoteLabel };
+        var detailInputs = new Control[] { equipmentIdTextBox, equipmentNameTextBox,
+            equipmentTypeTextBox, equipmentRoomComboBox, equipmentStatusComboBox, equipmentNoteTextBox };
+        for (int i = 0; i < detailLabels.Length; i++)
+        {
+            int labelTop = 56 + i * rowGap;
+            detailLabels[i].Bounds = new Rectangle(16, labelTop, fieldWidth, 20);
+            if (i < detailInputs.Length - 1)
+                detailInputs[i].Bounds = new Rectangle(16, labelTop + 21, fieldWidth, 32);
+        }
+        int noteTop = detailLabels[^1].Top + 21;
+        equipmentNoteTextBox.Bounds = new Rectangle(16, noteTop, fieldWidth,
+            Math.Min(130, panelHeight - noteTop - 90));
+        int buttonWidth = (fieldWidth - 10) / 2;
+        saveEquipmentButton.Bounds = new Rectangle(16, panelHeight - 54, buttonWidth, 36);
+        cancelEquipmentButton.Bounds = new Rectangle(26 + buttonWidth, panelHeight - 54, buttonWidth, 36);
     }
 }

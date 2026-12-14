@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Drawing;
 using QuanLiThietBiPhongMay.Models;
 using QuanLiThietBiPhongMay.Services;
 
@@ -45,6 +47,25 @@ public partial class SchedulePage : UserControl, ILabPage
         discardButton.Click += (_, _) => EndEdit();
         saveScheduleButton.Click += (_, _) => SaveSchedule();
         SetEditorEnabled(false);
+        UiTheme.StylePage(this, pageTitleLabel, titleLine);
+        UiTheme.StyleCard(editorPanel, UiTheme.Blue);
+        UiTheme.StyleGrid(schedulesGrid);
+        UiTheme.StyleButton(newScheduleButton, ButtonTone.Primary);
+        UiTheme.StyleButton(editScheduleButton);
+        UiTheme.StyleButton(cancelScheduleButton, ButtonTone.Danger);
+        UiTheme.StyleButton(discardButton);
+        UiTheme.StyleButton(saveScheduleButton, ButtonTone.Primary);
+        UiTheme.StyleSectionTitle(scheduleListTitleLabel);
+        UiTheme.StyleSectionTitle(editorTitleLabel);
+        UiTheme.StyleInputs(this);
+        devicesCheckedListBox.BackColor = Color.FromArgb(250, 252, 255);
+        devicesCheckedListBox.ForeColor = UiTheme.Ink;
+        schedulesGridColumn6.FillWeight = 115;
+        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        {
+            SizeChanged += (_, _) => ArrangeLayout();
+            ArrangeLayout();
+        }
     }
 
     public void RefreshData()
@@ -258,5 +279,53 @@ public partial class SchedulePage : UserControl, ILabPage
         for (int i = 0; i < comboBox.Items.Count; i++)
             if (comboBox.Items[i] is ComboItem<string> item && item.Value == value)
                 comboBox.SelectedIndex = i;
+    }
+
+    private void ArrangeLayout()
+    {
+        int width = ClientSize.Width, height = ClientSize.Height;
+        int margin = 28, gap = 18, editorWidth = 400, top = 96;
+        int leftWidth = Math.Max(560, width - margin * 2 - gap - editorWidth);
+        int editorHeight = Math.Max(540, height - top - margin);
+
+        pageTitleLabel.Bounds = new Rectangle(margin, 24, leftWidth, 38);
+        newScheduleButton.Bounds = new Rectangle(width - margin - 154, 26, 154, 36);
+        titleLine.Bounds = new Rectangle(margin, 76, width - margin * 2, 1);
+
+        int filterGap = 14;
+        int filterWidth = (leftWidth - filterGap * 2) / 3;
+        var labels = new[] { filterDateLabel, filterRoomLabel, filterShiftLabel };
+        var inputs = new Control[] { filterDateTextBox, filterRoomComboBox, filterShiftComboBox };
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int x = margin + i * (filterWidth + filterGap);
+            int currentWidth = i == 2 ? margin + leftWidth - x : filterWidth;
+            labels[i].Bounds = new Rectangle(x, 111, currentWidth, 20);
+            inputs[i].Bounds = new Rectangle(x, 135, currentWidth, 32);
+        }
+
+        scheduleListTitleLabel.Bounds = new Rectangle(margin, 182, leftWidth, 30);
+        schedulesGrid.Bounds = new Rectangle(margin, 220, leftWidth, height - 220 - 94);
+        editScheduleButton.Bounds = new Rectangle(margin, height - 66, 106, 36);
+        cancelScheduleButton.Bounds = new Rectangle(margin + 118, height - 66, 106, 36);
+
+        editorPanel.Bounds = new Rectangle(margin + leftWidth + gap, top, editorWidth, editorHeight);
+        int innerWidth = editorWidth - 32;
+        int pairWidth = (innerWidth - 16) / 2;
+        int rightX = 16 + pairWidth + 16;
+        editorTitleLabel.Bounds = new Rectangle(16, 16, innerWidth, 30);
+        foreach (var control in new Control[] { roomLabel, roomComboBox, shiftLabel, shiftComboBox })
+            control.Width = pairWidth;
+        foreach (var control in new Control[] { dateLabel, dateTextBox, userLabel, userTextBox })
+        {
+            control.Left = rightX;
+            control.Width = pairWidth;
+        }
+        purposeLabel.Width = innerWidth;
+        purposeTextBox.Width = innerWidth;
+        devicesLabel.Width = innerWidth;
+        devicesCheckedListBox.Bounds = new Rectangle(16, 282, innerWidth, editorHeight - 282 - 82);
+        discardButton.Bounds = new Rectangle(16, editorHeight - 54, pairWidth, 36);
+        saveScheduleButton.Bounds = new Rectangle(rightX, editorHeight - 54, pairWidth, 36);
     }
 }
